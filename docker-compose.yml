@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  apache:
+    image: httpd:2.4
+    container_name: apache_auth
+    ports: 
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./www/:/usr/local/apache2/htdocs/:z
+      - ./config/site.conf:/usr/local/apache2/conf.d/site.conf:z
+      - ./config/ssl/:/usr/local/apache2/conf/ssl/:z
+      - ./auth/:/usr/local/apache2/auth/:z
+      - ./httpd.conf:/usr/local/apache2/conf/httpd.conf:z

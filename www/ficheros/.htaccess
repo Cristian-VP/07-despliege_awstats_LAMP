@@ -1,0 +1,13 @@
+# Activa la autenticación para este directorio
+AuthType Basic
+AuthName "Contenido Restringido - Acceso para Desarrolladores y Admins"
+AuthUserFile /usr/local/apache2/auth/.htpasswd
+
+# Directivas para grupos
+AuthGroupFile /usr/local/apache2/auth/grupos.txt
+Require group desarrolladores administradores 
+
+# Error acceso denegado
+# Página de error personalizada
+ErrorDocument 401 /error/401.html
+ErrorDocument 403 /error/403.html

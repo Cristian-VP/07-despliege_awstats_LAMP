@@ -1,0 +1,3 @@
+desarrolladores: usuario1 usuario3
+administradores: usuario4
+invitado: usuario5
